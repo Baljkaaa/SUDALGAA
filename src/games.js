@@ -76,7 +76,7 @@ async function spatial(st,t){
   cells.forEach((c,i)=>pat.has(i)&&c.classList.add('show'));await sleep(2500);
   cells.forEach(c=>c.classList.remove('show'));msg.textContent=t.spatialRebuild;
   const pick=new Set();cells.forEach((c,i)=>c.onclick=()=>{pick.has(i)?pick.delete(i):pick.add(i);c.classList.toggle('pick')});
-  st.append(ok);const t=now();await new Promise(x=>ok.onclick=x);tt+=now()-t;
+  st.append(ok);const startedAt=now();await new Promise(x=>ok.onclick=x);tt+=now()-startedAt;
   let h=0,f=0;pick.forEach(i=>pat.has(i)?h++:f++);good+=Math.max(0,h-f);tot+=sizes[r]}
  return{accuracy:Math.round(100*good/tot),timeS:+(tt/1000).toFixed(1)}}
 
